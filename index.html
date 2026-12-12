@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fc8019">
+  <title>TastyGo - Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home" aria-label="TastyGo home"><img src="images/tastygo-logo.svg" alt="TastyGo"></a>
+    <div class="delivery"><small>DELIVER TO</small><strong>Coimbatore <span>⌄</span></strong></div>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#offers">Offers</a><a href="#menu">Menu</a><a href="#cart">Cart</a><a href="#footer">Help</a>
+    </nav>
+    <button class="cart-top" id="cartJump" type="button">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GOOD FOOD. GOOD MOOD.</p>
+        <h1>Your favourite food,<br><em>delivered fresh.</em></h1>
+        <p class="hero-sub">Discover tasty dishes from popular kitchens around you. Pick your favourites and add them to your cart.</p>
+        <form class="search-wrap" id="searchForm">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search biryani, dosa, pizza..." aria-label="Search food">
+          <button id="searchBtn" type="submit">Search</button>
+        </form>
+        <div class="hero-note">⚡ Fast delivery &nbsp; • &nbsp; Freshly prepared &nbsp; • &nbsp; Easy ordering</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-blob"></div>
+        <img src="images/dish-01.jpg" alt="Chicken biryani served on a plate" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        <div class="floating-tag">★ 4.8 <small>Food lovers' choice</small></div>
+      </div>
+    </section>
+
+    <section class="offer-strip" id="offers">
+      <div><small>FIRST ORDER OFFER</small><strong>Get 20% OFF</strong><span>Use code <b>WELCOME20</b></span></div>
+      <div class="offer-icon">🍔</div>
+      <p>More flavour, less waiting.<br><b>Your next meal is calling!</b></p>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">WHAT ARE YOU CRAVING?</p><h2>Explore our food menu</h2></div>
+        <span class="muted" id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="categories" id="categories" aria-label="Food categories">
+        <button class="category active" type="button" data-category="All">🍽️ All</button>
+        <button class="category" type="button" data-category="Biryani">🍛 Biryani</button>
+        <button class="category" type="button" data-category="South Indian">🥞 South Indian</button>
+        <button class="category" type="button" data-category="North Indian">🫓 North Indian</button>
+        <button class="category" type="button" data-category="Kerala">🥥 Kerala</button>
+        <button class="category" type="button" data-category="Tamil Special">🌶️ Tamil Special</button>
+        <button class="category" type="button" data-category="Pizza">🍕 Pizza</button>
+        <button class="category" type="button" data-category="Burger">🍔 Burger</button>
+        <button class="category" type="button" data-category="Chinese">🥡 Chinese</button>
+        <button class="category" type="button" data-category="Starters">🍟 Starters</button>
+        <button class="category" type="button" data-category="Dessert">🍰 Desserts</button>
+        <button class="category" type="button" data-category="Drinks">🥤 Drinks</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No matching food found. Try another search or category.</p>
+    </section>
+
+    <section class="section cart-section" id="cart">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ORDER</p><h2>Your cart</h2></div></div>
+      <div class="cart-panel">
+        <div id="cartItems"><p class="cart-empty">Your cart is empty. Add something delicious!</p></div>
+        <div class="bill">
+          <div><span>Item total</span><b id="subtotal">₹0</b></div>
+          <div><span>Delivery fee</span><b id="deliveryFee">₹0</b></div>
+          <div><span>Taxes &amp; charges (5%)</span><b id="tax">₹0</b></div>
+          <div class="grand-total"><span>To pay</span><b id="total">₹0</b></div>
+          <button class="primary-btn full" id="checkoutBtn" type="button" disabled>Continue to checkout</button>
+          <p class="bill-note">Free delivery on orders above ₹499</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section checkout-section" id="checkout">
+      <div class="section-heading"><div><p class="eyebrow">ALMOST THERE</p><h2>Delivery details</h2></div></div>
+      <form class="checkout-form" id="checkoutForm">
+        <label>Full name<input id="customerName" name="customerName" required autocomplete="name" placeholder="Enter your name"></label>
+        <label>Mobile number<input id="mobile" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></label>
+        <label>Email address<input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label class="wide">Delivery address<textarea id="address" name="address" required rows="3" autocomplete="street-address" placeholder="Door no, street, area, city"></textarea></label>
+        <label class="wide">Payment method<select id="payment" name="payment"><option>Cash on Delivery</option><option>UPI (Demo only)</option><option>Card (Demo only)</option></select></label>
+        <p class="demo-note wide">Student project demo: payment and delivery are simulated. Do not enter real card details, UPI PINs or banking passwords.</p>
+        <button class="primary-btn wide" id="placeOrderBtn" type="submit">Place demo order</button>
+      </form>
+      <div class="success-box" id="successBox" role="status" hidden></div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="logo" href="#home"><img src="images/tastygo-logo.svg" alt="TastyGo"></a>
+    <p>Made for food lovers. © 2026 TastyGo</p>
+    <small>Student mini project • Demo website</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
